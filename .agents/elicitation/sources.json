@@ -1,0 +1,59 @@
+{
+  "verified_at": "2026-12-27",
+  "sources": [
+    {
+      "topic": "reqwest latest release",
+      "url": "https://crates.io/crates/reqwest",
+      "verified_version": "0.13.5 (ecosystem parity baseline: 0.12 in some-paymob)",
+      "notes": "Published 2026-09-08; evaluate 0.12 parity vs 0.13 for some-commerce dependency unification."
+    },
+    {
+      "topic": "thiserror latest release",
+      "url": "https://crates.io/crates/thiserror",
+      "verified_version": "2.0.24",
+      "notes": "MSRV 1.77.0, MIT OR Apache-2.0."
+    },
+    {
+      "topic": "secrecy latest release",
+      "url": "https://crates.io/crates/secrecy",
+      "verified_version": "0.10.3",
+      "notes": "MSRV 1.60.0, forbid(unsafe_code), zeroizes secrets on drop."
+    },
+    {
+      "topic": "sha2 latest release & MSRV check",
+      "url": "https://crates.io/crates/sha2",
+      "verified_version": "0.11.3 (MSRV 1.88.0) -> pin 0.10 for MSRV 1.85",
+      "notes": "sha2 0.11.3 bumped MSRV to 1.88.0; retain sha2 0.10 + hmac 0.12 to preserve MSRV 1.85 across some-of-cs."
+    },
+    {
+      "topic": "wiremock latest release",
+      "url": "https://crates.io/crates/wiremock",
+      "verified_version": "0.6",
+      "notes": "Offline HTTP mock server for deterministic contract testing."
+    },
+    {
+      "topic": "actix-web security advisory RUSTSEC-2026-0447",
+      "url": "https://secalerts.co/vulnerability/RUSTSEC-2026-0447",
+      "verified_version": ">=4.18.2 (4.21.0 patched) with actix-http >=3.20.3",
+      "notes": "Mitigates compressed request body memory exhaustion (CVE-2026-128242, CVE-2026-134341)."
+    },
+    {
+      "topic": "Some(CS) ecosystem parity baseline",
+      "url": "https://github.com/some-of-cs/some-paymob/blob/main/Cargo.toml",
+      "verified_version": "some-paymob v0.2.0 (Rust 2024, MSRV 1.85, Apache-2.0)",
+      "notes": "Reference manifest for axum 0.8, actix-web 4, rocket 0.5, tonic 0.12, tokio 1.40, zeroize 1.8, subtle 2.6, base64 0.22."
+    },
+    {
+      "topic": "Bosta Shipping API v2 official docs",
+      "url": "https://docs.bosta.co/docs/how-to/create-your-first-delivery/",
+      "verified_version": "Core API v2 (https://app.bosta.co/api/v2)",
+      "notes": "Primary shipping API, webhooks, AWBs, pickups, Egypt geography, and pricing."
+    },
+    {
+      "topic": "Bosta Fulfillment API v1 official docs",
+      "url": "https://docs-fulfillment.bosta.co/api-reference/Api/",
+      "verified_version": "Fulfillment API v1 (https://api-fulfillment.bosta.co/api/v1)",
+      "notes": "Optional fulfillment feature module with uniqueOrderReference idempotency."
+    }
+  ]
+}
