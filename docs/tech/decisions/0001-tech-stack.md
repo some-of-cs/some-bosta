@@ -1,16 +1,16 @@
 # ADR-0001: Technology Stack & Dependency Baseline for `some-bosta`
 
-- **Status:** Proposed (Phase 0.5 `/dac:elicit` — awaiting final Gate `G-Elicit` sign-off)
+- **Status:** Accepted (Pre-Generation Grilling Locked)
 - **Date:** 2026-12-27
 - **Job Scope:** `backend-only`, `cybersecurity-blue-team`
 - **Repository Boundary:** Standalone Rust crate (`some-of-cs/some-bosta`), Apache-2.0
 
 ## Decision
 
-Adopt the `some-of-cs` Rust microkernel standard aligned with `some-paymob` (`v0.2.0`), `some-moyasar`, `some-stripe`, and `some-payment`:
+Adopt the `some-of-cs` Rust microkernel standard with latest `reqwest` `0.13.5`:
 
 - **Language & Toolchain:** Rust 2024 Edition, MSRV `1.85`, Cargo Resolver `"3"`, `#![forbid(unsafe_code)]`.
-- **Core Runtime & Transport:** `reqwest = "0.12"` (ecosystem parity with `some-paymob` / `some-commerce`; `default-features = false`, `features = ["json"]`, pluggable `rustls-tls` default / `native-tls`), `tokio = "1.40"` (`sync`, `time`, `macros`, `rt`), `serde = "1.0"`, `serde_json = "1.0"`, `thiserror = "2.0"`, `url = "2.5"`, `base64 = "0.22"`, `tracing = "0.1"`.
+- **Core Runtime & Transport:** `reqwest = "0.13"` (`0.13.5`, `default-features = false`, `features = ["json"]`, pluggable `rustls-tls` default / `native-tls`), `tokio = "1.40"` (`sync`, `time`, `macros`, `rt`), `serde = "1.0"`, `serde_json = "1.0"`, `thiserror = "2.0"` (`2.0.24`), `url = "2.5"`, `base64 = "0.22"`, `tracing = "0.1"`.
 - **Security & Secret Hygiene (`cybersecurity-blue-team`):**
   - `secrecy = "0.10"` (`0.10.3`) + `zeroize = "1.8"` (`derive`) for API keys and webhook secrets with `[REDACTED]` `Debug` output.
   - `hmac = "0.12"`, `sha2 = "0.10"` (pinned to `0.10` because `sha2 0.11.3` raised MSRV to `1.88.0`), and `subtle = "2.6"` for double-HMAC-SHA256 constant-time static webhook secret verification.
@@ -21,6 +21,6 @@ Adopt the `some-of-cs` Rust microkernel standard aligned with `some-paymob` (`v0
 
 ## Live-Verified Caveats
 
-1. **`sha2` MSRV Constraint:** `sha2 0.11.3` (Nov 2026) requires Rust `1.88.0`. Keeping `sha2 = "0.10"` preserves MSRV `1.85` compatibility across `some-of-cs`.
-2. **`actix-web` Security Floor:** `examples/actix_server.rs` must enforce `actix-web >= 4.18.2` (ideally `4.21+`) so compressed webhook payloads cannot trigger OOM DoS (`RUSTSEC-2026-0447`).
-3. **`reqwest` 0.12 vs 0.13:** `reqwest 0.13.5` is the latest release on crates.io, while `some-paymob` pins `0.12`. Using `0.12` avoids duplicate HTTP/TLS stacks in `some-commerce` workspaces; upgrading to `0.13` can be coordinated ecosystem-wide.
+1. **`reqwest` `0.13.5` Adoption:** Uses the latest stable `reqwest` release; workspaces combining `some-bosta` with `some-paymob` (`reqwest 0.12`) will carry two `reqwest` minor versions until `some-paymob` upgrades to `0.13`.
+2. **`sha2` MSRV Constraint:** `sha2 0.11.3` (Nov 2026) requires Rust `1.88.0`. Keeping `sha2 = "0.10"` preserves MSRV `1.85` compatibility across `some-of-cs`.
+3. **`actix-web` Security Floor:** `examples/actix_server.rs` must enforce `actix-web >= 4.18.2` (ideally `4.21+`) so compressed webhook payloads cannot trigger OOM DoS (`RUSTSEC-2026-0447`).

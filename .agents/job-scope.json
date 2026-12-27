@@ -9,6 +9,7 @@
   "has_gui": false,
   "repository_boundary": "standalone-crate",
   "spec_scope": "all-phases-wave-execution",
+  "reqwest_version": "0.13.5",
   "framework_examples": [
     "axum",
     "actix-web",
@@ -20,7 +21,7 @@
     "canary-secret-redaction-audit",
     "rustsec-advisory-check"
   ],
-  "elicitation_phase": "0.5-pre-generation-grilling",
-  "pre_gen_grilling_pending": 1,
-  "updated_at": "2026-12-27T10:50:00Z"
+  "elicitation_phase": "0.5-post-generation-grilling",
+  "pre_gen_grilling_pending": 0,
+  "updated_at": "2026-12-27T10:53:00Z"
 }
